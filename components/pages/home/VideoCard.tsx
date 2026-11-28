@@ -13,6 +13,7 @@ export default function VideoCard({ video, index }: VideoCardProps) {
     const thumbnails = video.snippet.thumbnails;
     const thumbnail =
         thumbnails.maxres ??
+        thumbnails.standard ??
         thumbnails.high ??
         thumbnails.medium ??
         thumbnails.default;

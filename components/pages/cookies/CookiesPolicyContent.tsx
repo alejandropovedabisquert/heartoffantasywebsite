@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Titulo } from "@/components/ui/Titulo";
 import BackButton from "../../common/BackButton";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Locale } from "@/lib/routes";
 import { useCookies } from "@/context/CookieContext";
 import { Button } from "../../ui/Button";
@@ -12,7 +12,7 @@ export default function CookiesPolicyContent({
   dict,
   locale,
 }: {
-  dict: Awaited<ReturnType<typeof getDictionary>>;
+  dict: Dictionary;
   locale: Locale;
 }) {
   const { setShowSettings } = useCookies();

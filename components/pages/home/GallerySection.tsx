@@ -5,12 +5,12 @@ import { useEffect, useState } from "react";
 import ModalComponent from "../../ui/ModalComponent";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { motion } from "framer-motion";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 
 export default function GallerySection({
     dict
 }:{
-    dict: Awaited<ReturnType<typeof getDictionary>>["GallerySection"],
+    dict: Dictionary["GallerySection"],
 }) {
     const [selectedImage, setSelectedImage] = useState<ImageProps | null>(null);
     const images = dict;

@@ -1,7 +1,7 @@
 import { getDictionary } from "../dictionaries";
 import { Locale } from "@/lib/routes";
 import { Metadata } from "next";
-import { getAlternateLanguages } from "@/lib/utils/seo";
+import { buildMetadata } from "@/lib/utils/seo";
 import LocalizedLink from "@/components/ui/LocalizedLink";
 import Image from "next/image";
 import ForgotPasswordForm from "@/components/pages/forgot-password/ForgotPasswordForm";
@@ -12,28 +12,8 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  const title = dict.ForgotPasswordForm.metadata.title;
-  const description = dict.ForgotPasswordForm.metadata.description;
-
-  const languages = getAlternateLanguages("/forgot-password");
-
-  return {
-    metadataBase: new URL("https://www.heartoffantasy.com"),
-    title: title,
-    description: description,
-    robots: {
-      index: false,
-      follow: true,
-    },
-    alternates: {
-      canonical: languages[lang],
-      languages: languages,
-    },
-    // openGraph: {
-    //     images: t('metadata.openGraphImage'),
-    // },
-  };
+  const { metadata } = (await getDictionary(lang)).ForgotPasswordForm;
+  return buildMetadata({ path: "/forgot-password", lang, ...metadata, noindex: true });
 }
 
 export default async function Page({

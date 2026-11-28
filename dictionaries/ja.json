@@ -54,7 +54,7 @@
     ],
     "conclusion": "勇気はあるか――闇を越え、伝説となれ。"
   },
-    "TeamSection": {
+  "TeamSection": {
     "title": "私たちのチーム",
     "members": [
       {
@@ -98,12 +98,11 @@
           }
         ]
       },
-            {
+      {
         "name": "MuntiDev",
         "role": "3Dアーティスト",
         "image": "/team/muntidev.webp",
-        "socials": 
-        [
+        "socials": [
           {
             "link": "https://www.twitch.tv/muntidev",
             "icon": "twitch"
@@ -114,8 +113,7 @@
         "name": "Chicodeloszorros",
         "role": "ウェブ開発者",
         "image": "/team/chicodeloszorros.webp",
-        "socials": 
-        [
+        "socials": [
           {
             "link": "https://www.linkedin.com/in/alejandro-poveda-bisquert",
             "icon": "linkedin"
@@ -289,6 +287,10 @@
       "submit": {
         "placeholder": "送信",
         "loading": "アカウントを作成中..."
+      },
+      "passwordToggle": {
+        "show": "パスワードを表示",
+        "hide": "パスワードを隠す"
       }
     }
   },
@@ -416,6 +418,10 @@
       "submit": {
         "placeholder": "パスワードを更新",
         "loading": "更新中..."
+      },
+      "passwordToggle": {
+        "show": "パスワードを表示",
+        "hide": "パスワードを隠す"
       }
     }
   }

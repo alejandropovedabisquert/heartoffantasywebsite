@@ -9,6 +9,7 @@ interface AnimatedInputProps {
   placeholder: string;
   value: string;
   error?: string;
+  toggleLabels?: { show: string; hide: string };
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   direction?: "left" | "right"; // Para alternar de dónde entra la animación
 }
@@ -19,6 +20,7 @@ export function AnimatedInput({
   placeholder,
   value,
   error,
+  toggleLabels,
   onChange,
   direction = "right",
 }: AnimatedInputProps) {
@@ -33,7 +35,9 @@ export function AnimatedInput({
     >
       <Input
         id={id}
+        name={id}
         type={type}
+        toggleLabels={toggleLabels}
         placeholder={placeholder}
         value={value}
         onChange={onChange}

@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "./dictionaries";
 import { hasLocale, Locale } from "@/lib/routes";
 import { Metadata } from "next";
-import { getAlternateLanguages } from "@/lib/utils/seo";
+import { buildMetadata } from "@/lib/utils/seo";
 import TeamSection from "@/components/pages/home/TeamSection";
 
 export async function generateMetadata({
@@ -18,25 +18,10 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  const title = dict.Metadata.title;
-  const description = dict.Metadata.description;
-  const openGraphImage = dict.Metadata.openGraphImage;
-  const languages = getAlternateLanguages('/');
+  const { title, description, openGraphImage } = (await getDictionary(lang)).Metadata;
 
   return {
-    metadataBase: new URL("https://www.heartoffantasy.com"),
-    title: title,
-    description: description,
-    alternates: {
-      canonical: languages[lang],
-      languages: languages,
-    },
-    openGraph: {
-      siteName: 'Heart of Fantasy',
-      type: 'website',
-      images: openGraphImage,
-    },
+    ...buildMetadata({ path: "/", lang, title, description, image: openGraphImage }),
     verification: {
       google: "M35Kr9isjr9ui3oxc63rCnGr5v2gcLlqL5PRpba6N8A",
     },

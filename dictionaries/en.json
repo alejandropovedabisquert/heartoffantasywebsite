@@ -101,8 +101,7 @@
         "name": "MuntiDev",
         "role": "3D Artist",
         "image": "/team/muntidev.webp",
-        "socials": 
-        [
+        "socials": [
           {
             "link": "https://www.twitch.tv/muntidev",
             "icon": "twitch"
@@ -113,8 +112,7 @@
         "name": "Chicodeloszorros",
         "role": "Web Developer",
         "image": "/team/chicodeloszorros.webp",
-        "socials": 
-        [
+        "socials": [
           {
             "link": "https://www.linkedin.com/in/alejandro-poveda-bisquert",
             "icon": "linkedin"
@@ -288,6 +286,10 @@
       "submit": {
         "placeholder": "Send",
         "loading": "Creating account..."
+      },
+      "passwordToggle": {
+        "show": "Show password",
+        "hide": "Hide password"
       }
     }
   },
@@ -415,6 +417,10 @@
       "submit": {
         "placeholder": "Update password",
         "loading": "Updating..."
+      },
+      "passwordToggle": {
+        "show": "Show password",
+        "hide": "Hide password"
       }
     }
   }

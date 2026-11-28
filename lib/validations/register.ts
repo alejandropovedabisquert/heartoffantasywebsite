@@ -1,55 +1,17 @@
-import { FormErrors } from "@/types/formErrors";
-import { User } from "@/types/user";
+import type { User } from "@/types/user";
+import type { FieldErrors } from "./types";
 
-type RegisterDict = {
-  inputs: {
-    username: { requiredError: string; validError: string; };
-    email: { requiredError: string; validError: string; };
-    password: { requiredError: string; validError: string; };
-  };
-};
+export function validateRegister(v: User): FieldErrors<keyof User> {
+  const errors: FieldErrors<keyof User> = {};
 
-export function validateRegisterForm(
-  values: User,
-  dict: RegisterDict
-): { [key: string]: FormErrors } {
-  const errors: { [key: string]: FormErrors } = {};
+  if (!v.username.trim()) errors.username = "REQUIRED";
+  else if (/\s/.test(v.username)) errors.username = "INVALID";
 
-  if (!values.username?.trim()) {
-    errors.username = {
-      success: false,
-      message: dict.inputs.username.requiredError,
-    };
-  } else if (values.username && /\s/.test(values.username)) {
-    errors.username = {
-      success: false,
-      message: dict.inputs.username.validError,
-    };
-  }
+  if (!v.email.trim()) errors.email = "REQUIRED";
+  else if (!/\S+@\S+\.\S+/.test(v.email)) errors.email = "INVALID";
 
-  if (!values.email?.trim()) {
-    errors.email = {
-      success: false,
-      message: dict.inputs.email.requiredError,
-    };
-  } else if (values.email && !/\S+@\S+\.\S+/.test(values.email)) {
-    errors.email = {
-      success: false,
-      message: dict.inputs.email.validError,
-    };
-  }
-
-  if (!values.password) {
-    errors.password = {
-      success: false,
-      message: dict.inputs.password.requiredError,
-    };
-  } else if (values.password && values.password.length < 6) {
-    errors.password = {
-      success: false,
-      message: dict.inputs.password.validError,
-    };
-  }
+  if (!v.password) errors.password = "REQUIRED";
+  else if (v.password.length < 6) errors.password = "INVALID";
 
   return errors;
 }

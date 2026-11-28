@@ -2,12 +2,12 @@
 import { Titulo } from "../../ui/Titulo";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 
 export default function HistorySection({
     dict
 }:{
-    dict: Awaited<ReturnType<typeof getDictionary>>["HistorySection"],
+    dict: Dictionary["HistorySection"],
 }) {
     const title = dict.title
     const description = dict.description
@@ -42,7 +42,6 @@ export default function HistorySection({
                     transition={{ duration: .3, ease: "easeOut", delay: .2 }}
                     className="col-span-6 md:col-span-2 w-90 h-62.5 m-auto"
                 >
-                    {/* <HeartV2 /> */}
                     <Image
                         src={"/heart.webp"}
                         className="image-rendering-pixelated"

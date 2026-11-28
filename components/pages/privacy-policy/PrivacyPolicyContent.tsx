@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Titulo } from "@/components/ui/Titulo";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Locale } from "@/lib/routes";
 import BackButton from "@/components/common/BackButton";
 
@@ -10,7 +10,7 @@ export default function PrivacyPolicyContent({
   dict,
   locale
 }: {
-  dict: Awaited<ReturnType<typeof getDictionary>>;
+  dict: Dictionary;
   locale: Locale
 }) {
     const title = dict.PrivacyPolicySection.title
