@@ -1,8 +1,7 @@
 {
   "Metadata": {
     "title": "Heart of Fantasy | パーマデスMMORPG",
-    "description": "\"Heart of Fantasy\"は、パーマデスと自動生成された世界（海、川、山を含む）を特徴とするサバイバルMMORPGです。",
-    "openGraphImage": "/openGraph.webp"
+    "description": "Heart of Fantasyは、パーマデスと自動生成された世界（海、川、山を含む）を特徴とするサバイバルMMORPGです。"
   },
   "HeaderNav": {
     "navigation": [
@@ -18,7 +17,8 @@
     "download": {
       "text": "ダウンロード",
       "link": "https://api.heartoffantasy.com/api/launcher"
-    }
+    },
+    "toggleMenu": "メニューを開閉する"
   },
   "HistorySection": {
     "title": "ゲームについて",
@@ -29,7 +29,8 @@
       "だが、希望は残されている。<br> すべての断片を集めし者のみが、不死の鎖を断ち切り、<br> 最後の決戦で魔王に挑むことを許されるのだ。",
       "――そして、勝利の果てに訪れる究極の選択。<br> 循環を破壊し、平和を築くのか。<br> それとも己の心を差し出し、新たなる魔王として闇を継ぐのか。",
       "運命を決めるのは、あなた自身。"
-    ]
+    ],
+    "imageAlt": "Heart of Fantasyのピクセルアートのハート"
   },
   "FeaturesSection": {
     "title": "特徴",
@@ -124,13 +125,15 @@
           }
         ]
       }
-    ]
+    ],
+    "socialLinks": "ソーシャルメディア"
   },
   "BannerGodotSection": {
     "title": "使用エンジン："
   },
   "VideosSection": {
-    "title": "開発ブログ"
+    "title": "開発ブログ",
+    "watchOnYoutube": "YouTubeで見る"
   },
   "GallerySection": [
     {
@@ -172,28 +175,6 @@
       }
     ]
   },
-  "SocialMedia": [
-    {
-      "link": "https://www.twitch.tv/blacksmith3",
-      "logo": "twitch"
-    },
-    {
-      "link": "https://www.youtube.com/@blacksmith94",
-      "logo": "youtube"
-    },
-    {
-      "link": "https://discord.gg/Qmp4aqJcQ8",
-      "logo": "discord"
-    },
-    {
-      "link": "https://ko-fi.com/blacksmith3",
-      "logo": "kofi"
-    },
-    {
-      "link": "https://blacksmith94.itch.io/heartoffantasy",
-      "logo": "itchio"
-    }
-  ],
   "TwitchPopup": {
     "online": "ライブ中"
   },
@@ -202,7 +183,7 @@
       "title": "プライバシーポリシー",
       "description": "Heart of Fantasyがどのように個人データを保護し、現行のプライバシー規制を遵守しているかをご確認ください。"
     },
-    "title": "📄 プライバシーポリシー",
+    "title": "プライバシーポリシー",
     "update": "<strong>最終更新日:</strong> [2026/01/28]",
     "parts": [
       {
@@ -343,7 +324,7 @@
       "title": "Cookieポリシー",
       "description": "Heart of FantasyのCookieポリシーをご確認ください。当サイトで使用しているCookieの種類とその目的、そしてウェブサイトでの体験を向上させるための設定の管理方法について説明しています。"
     },
-    "title": "📄 Cookieポリシー",
+    "title": "Cookieポリシー",
     "update": "<strong>最終更新日:</strong> [2026/07/21]",
     "purposes": {
       "title": "使用しているCookieの種類とその目的",

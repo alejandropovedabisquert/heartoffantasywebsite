@@ -1,27 +1,24 @@
-import type { Metadata } from 'next';
-import { locales, defaultLocale, getLocalizedPath, InternalPath, Locale } from '@/lib/routes';
+import type { Metadata } from "next";
+import { locales, defaultLocale, getLocalizedPath, type InternalPath, type Locale } from "@/lib/routes";
+import { OG_IMAGE, SITE_NAME, SITE_URL, SOCIAL_LINKS, localeUrl, ogLocale } from "@/seo-config";
 
 /**
- * Genera el diccionario de URLs alternativas (hreflang) para una ruta interna específica.
- * @param internalPath La clave de la ruta original (ej. "/", "/privacy-policy")
- * @returns Un objeto con los idiomas como claves y sus URLs traducidas como valores (incluye x-default)
+ * URLs alternativas (hreflang) de una ruta interna, incluido x-default.
+ * Son relativas: Next las resuelve con el metadataBase del layout.
  */
 export function getAlternateLanguages(internalPath: InternalPath) {
   const languages: Record<string, string> = {};
-
   locales.forEach((locale) => {
     languages[locale] = getLocalizedPath(internalPath, locale);
   });
-
-  // x-default apunta a la versión del idioma por defecto
-  languages['x-default'] = getLocalizedPath(internalPath, defaultLocale);
-
+  languages["x-default"] = getLocalizedPath(internalPath, defaultLocale);
   return languages;
 }
 
 /**
- * Metadata común de cada página: título, descripción, canonical + hreflang y,
- * opcionalmente, noindex e imagen Open Graph. metadataBase ya viene del layout.
+ * Metadata completa de una página: canonical, hreflang, Open Graph, Twitter y robots.
+ * og:title / og:description y los de Twitter los rellena Next a partir de title/description
+ * (con la plantilla "%s | Heart of Fantasy" del layout ya aplicada).
  */
 export function buildMetadata({
   path,
@@ -29,22 +26,64 @@ export function buildMetadata({
   title,
   description,
   noindex = false,
-  image,
 }: {
   path: InternalPath;
   lang: Locale;
   title: string;
   description: string;
   noindex?: boolean;
-  image?: string;
 }): Metadata {
-  const languages = getAlternateLanguages(path);
+  const canonical = getLocalizedPath(path, lang);
+
   return {
     title,
     description,
-    alternates: { canonical: languages[lang], languages },
-    ...(noindex && { robots: { index: false, follow: true } }),
-    // openGraph no se fusiona con el del layout: hay que repetir siteName y type
-    ...(image && { openGraph: { siteName: "Heart of Fantasy", type: "website", images: image } }),
+    alternates: {
+      canonical,
+      // Las páginas noindex no necesitan hreflang: no van a aparecer en resultados
+      ...(!noindex && { languages: getAlternateLanguages(path) }),
+    },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      siteName: SITE_NAME,
+      locale: ogLocale[lang],
+      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [OG_IMAGE.url],
+    },
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
+  };
+}
+
+// ── Datos estructurados (schema.org) ──────────────────────────────────────────
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+    inLanguage: [...locales],
+  };
+}
+
+export function videoGameJsonLd({ lang, description }: { lang: Locale; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: SITE_NAME,
+    description,
+    url: localeUrl("/", lang),
+    image: `${SITE_URL}${OG_IMAGE.url}`,
+    inLanguage: lang,
+    genre: ["MMORPG", "Survival"],
+    gamePlatform: "PC",
+    playMode: "MultiPlayer",
+    applicationCategory: "Game",
+    sameAs: SOCIAL_LINKS.map((s) => s.url),
   };
 }

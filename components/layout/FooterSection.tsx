@@ -3,34 +3,8 @@ import Link from "next/link";
 import type { Dictionary } from "@/types/dictionary";
 import LocalizedLink from "../ui/LocalizedLink";
 import { Locale } from "@/lib/routes";
+import { SOCIAL_LINKS } from "@/seo-config";
 
-type socialMediaProps = {
-    link: string;
-    logo: string;
-}
-
-const SOCIAL_MEDIA = [
-    {
-      "link": "https://www.twitch.tv/blacksmith3",
-      "logo": "twitch"
-    },
-    {
-      "link": "https://www.youtube.com/@blacksmith94",
-      "logo": "youtube"
-    },
-    {
-      "link": "https://discord.gg/Qmp4aqJcQ8",
-      "logo": "discord"
-    },
-    {
-      "link": "https://ko-fi.com/blacksmith3",
-      "logo": "kofi"
-    },
-    {
-      "link": "https://blacksmith94.itch.io/heartoffantasy",
-      "logo": "itchio"
-    }
-]
 
 export default function FooterSection({
   dict,
@@ -45,10 +19,10 @@ export default function FooterSection({
         <footer className="container">
             <div className="py-8 flex flex-wrap gap-8 justify-center items-center">
                 {
-                    SOCIAL_MEDIA.map((media: socialMediaProps, index: number) =>(
-                        <div key={index}>
-                            <Link href={`${media.link}`} target="_blank">
-                                <Image src={`/rrss_svg/${media.logo}.svg`} className="w-10 h-10 transition-all duration-300 hover:animate-wiggle" alt={media.logo} width={40} height={40} unoptimized={true}/>
+                    SOCIAL_LINKS.map((media) =>(
+                        <div key={media.logo}>
+                            <Link href={media.url} target="_blank" rel="noopener noreferrer">
+                                <Image src={`/rrss_svg/${media.logo}.svg`} className="w-10 h-10 transition-all duration-300 hover:animate-wiggle" alt={media.name} width={40} height={40} unoptimized={true}/>
                             </Link>
                         </div>
                     ))

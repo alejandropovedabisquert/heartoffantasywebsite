@@ -38,7 +38,7 @@ export default function HeaderSection({
                 className="image-rendering-pixelated"
                 width={800}
                 height={476}
-                alt="logo"
+                alt="Heart of Fantasy"
                 priority={true}
               />
             </LocalizedLink>
@@ -121,7 +121,7 @@ export default function HeaderSection({
         <button
           onClick={toggleMenu}
           className="md:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center relative z-50"
-          aria-label="Toggle menu"
+          aria-label={dict.toggleMenu}
           aria-expanded={isMenuOpen}
         >
           <span

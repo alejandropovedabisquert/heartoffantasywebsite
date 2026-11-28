@@ -7,9 +7,10 @@ import type { Video } from "@/types/youtube";
 type VideoCardProps = {
     video: Video;
     index: number;
+    watchLabel: string;
 };
 
-export default function VideoCard({ video, index }: VideoCardProps) {
+export default function VideoCard({ video, index, watchLabel }: VideoCardProps) {
     const thumbnails = video.snippet.thumbnails;
     const thumbnail =
         thumbnails.maxres ??
@@ -40,7 +41,7 @@ export default function VideoCard({ video, index }: VideoCardProps) {
                     href={`https://www.youtube.com/watch?v=${videoId}&list=${playlistId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Ver en YouTube: ${video.snippet.title}`}
+                    aria-label={`${watchLabel}: ${video.snippet.title}`}
                 >
                     <div className="before:absolute before:z-10 before:h-full before:w-full before:bg-black before:opacity-40 before:transition-all group-hover/image:before:opacity-20">
                         <Image

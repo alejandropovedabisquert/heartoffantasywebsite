@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function BannerGodotSection({
     dict
 }:{
-    dict: Dictionary["VideosSection"],
+    dict: Dictionary["BannerGodotSection"],
 }) {
     const { style } = useCustomParallax({ factor: 0.1, invert: true });
     const backgroundStyles = clsx(
