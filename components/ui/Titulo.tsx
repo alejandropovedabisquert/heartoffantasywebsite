@@ -27,7 +27,7 @@ export const Titulo = ({
   return (
     <Component className={`${baseStyles} ${className}`}>
       <span>
-        <span className="text-corporative">#</span>{children}
+        <span className="text-corporative" aria-hidden="true">#</span>{children}
       </span>
     </Component>
   );

@@ -9,7 +9,8 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "./dictionaries";
 import { hasLocale, Locale } from "@/lib/routes";
 import { Metadata } from "next";
-import { buildMetadata } from "@/lib/utils/seo";
+import { buildMetadata, videoGameJsonLd } from "@/lib/utils/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import TeamSection from "@/components/pages/home/TeamSection";
 
 export async function generateMetadata({
@@ -18,14 +19,8 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const { title, description, openGraphImage } = (await getDictionary(lang)).Metadata;
-
-  return {
-    ...buildMetadata({ path: "/", lang, title, description, image: openGraphImage }),
-    verification: {
-      google: "M35Kr9isjr9ui3oxc63rCnGr5v2gcLlqL5PRpba6N8A",
-    },
-  };
+  const { title, description } = (await getDictionary(lang)).Metadata;
+  return buildMetadata({ path: "/", lang, title, description });
 }
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
@@ -39,6 +34,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const dict = await getDictionary(lang)
   return (
     <>
+      <JsonLd data={videoGameJsonLd({ lang, description: dict.Metadata.description })} />
       <SliderSection/>
       <div className={`relative overflow-hidden ${gradientStyles}`}>
         <div className="container mx-auto px-4 pt-24 overflow-hidden relative z-20">

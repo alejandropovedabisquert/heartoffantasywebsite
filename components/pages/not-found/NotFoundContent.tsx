@@ -22,7 +22,7 @@ export default function NotFoundContent({
         src={"/logo.webp"}
         width={250}
         height={250}
-        alt="logo"
+        alt="Heart of Fantasy"
         priority={true}
         className="mx-auto my-10 z-1 relative"
       />

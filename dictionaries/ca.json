@@ -1,8 +1,7 @@
 {
   "Metadata": {
     "title": "Heart of Fantasy | Un MMORPG amb permadeath",
-    "description": "\"Heart of Fantasy\" és un MMORPG de supervivència amb permadeath i un món generat de manera procedimental que inclou oceans, rius i muntanyes.",
-    "openGraphImage": "/openGraph.webp"
+    "description": "Heart of Fantasy és un MMORPG de supervivència amb permadeath i un món generat de manera procedimental que inclou oceans, rius i muntanyes."
   },
   "HeaderNav": {
     "navigation": [
@@ -18,7 +17,8 @@
     "download": {
       "text": "Descarregar",
       "link": "https://api.heartoffantasy.com/api/launcher"
-    }
+    },
+    "toggleMenu": "Obrir o tancar el menú"
   },
   "HistorySection": {
     "title": "Sobre el joc",
@@ -28,7 +28,8 @@
       "El Rei Dimoni és immortal, no per poder, sinó per buit: va dividir el seu cor en fragments i els va lliurar a la foscor. Mentre aquests fragments estiguin dispersos pel món, no pot morir.",
       "Només qui els reuneixi tots podrà trencar la seva immortalitat i desafiar-lo en una batalla final.",
       "I si el derrota, haurà de prendre una decisió: destruir el cicle i començar una era de pau per a tots, o dividir el seu propi cor i lliurar-lo a la foscor, convertint-se en el nou Rei Dimoni."
-    ]
+    ],
+    "imageAlt": "Cor en pixel art de Heart of Fantasy"
   },
   "FeaturesSection": {
     "title": "Característiques",
@@ -123,13 +124,15 @@
           }
         ]
       }
-    ]
+    ],
+    "socialLinks": "Xarxes socials"
   },
   "BannerGodotSection": {
     "title": "Fet amb"
   },
   "VideosSection": {
-    "title": "Devblogs"
+    "title": "Devblogs",
+    "watchOnYoutube": "Mira-ho a YouTube"
   },
   "GallerySection": [
     {
@@ -171,28 +174,6 @@
       }
     ]
   },
-  "SocialMedia": [
-    {
-      "link": "https://www.twitch.tv/blacksmith3",
-      "logo": "twitch"
-    },
-    {
-      "link": "https://www.youtube.com/@blacksmith94",
-      "logo": "youtube"
-    },
-    {
-      "link": "https://discord.gg/Qmp4aqJcQ8",
-      "logo": "discord"
-    },
-    {
-      "link": "https://ko-fi.com/blacksmith3",
-      "logo": "kofi"
-    },
-    {
-      "link": "https://blacksmith94.itch.io/heartoffantasy",
-      "logo": "itchio"
-    }
-  ],
   "TwitchPopup": {
     "online": "està EN DIRECTE"
   },
@@ -201,7 +182,7 @@
       "title": "Política de Privacitat",
       "description": "Descobreix com Heart of Fantasy protegeix les teves dades personals i compleix amb la normativa de privacitat vigent."
     },
-    "title": "📄 Política de Privacitat",
+    "title": "Política de Privacitat",
     "update": "<strong>Última actualització:</strong> [28/01/2026]",
     "parts": [
       {
@@ -342,7 +323,7 @@
       "title": "Política de Galetes",
       "description": "Consulta la Política de Galetes de Heart of Fantasy. Descobreix quines galetes utilitzem, el seu propòsit i com pots gestionar les teves preferències per millorar la teva experiència a la nostra web."
     },
-    "title": "📄 Política de Galetes",
+    "title": "Política de Galetes",
     "update": "<strong>Última actualització:</strong> [21/07/2026]",
     "purposes": {
       "title": "Tipus de galetes que utilitzem i el seu propòsit",

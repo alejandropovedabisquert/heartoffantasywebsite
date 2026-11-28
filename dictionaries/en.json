@@ -1,8 +1,7 @@
 {
   "Metadata": {
     "title": "Heart of Fantasy | A permadeath MMORPG",
-    "description": "\"Heart of Fantasy\" is a survival MMORPG with permadeath and a procedurally generated world featuring oceans, rivers, and mountains.",
-    "openGraphImage": "/openGraph.webp"
+    "description": "Heart of Fantasy is a survival MMORPG with permadeath and a procedurally generated world featuring oceans, rivers, and mountains."
   },
   "HeaderNav": {
     "navigation": [
@@ -18,7 +17,8 @@
     "download": {
       "text": "Download",
       "link": "https://api.heartoffantasy.com/api/launcher"
-    }
+    },
+    "toggleMenu": "Open or close menu"
   },
   "HistorySection": {
     "title": "About the game",
@@ -28,7 +28,8 @@
       "The Demon King is immortal, not by power, but by emptiness: he divided his heart into fragments and gave them to the darkness. As long as these fragments are scattered across the world, he cannot die.",
       "Only those who gather them all can break his immortality and challenge him in a final battle.",
       "And if they defeat him, they must make a choice: destroy the cycle and begin an era of peace for all, or divide their own heart and surrender it to the darkness, becoming the new Demon King."
-    ]
+    ],
+    "imageAlt": "Pixel art heart from Heart of Fantasy"
   },
   "FeaturesSection": {
     "title": "Features",
@@ -123,13 +124,15 @@
           }
         ]
       }
-    ]
+    ],
+    "socialLinks": "Social media"
   },
   "BannerGodotSection": {
     "title": "Made with"
   },
   "VideosSection": {
-    "title": "Devblogs"
+    "title": "Devblogs",
+    "watchOnYoutube": "Watch on YouTube"
   },
   "GallerySection": [
     {
@@ -171,28 +174,6 @@
       }
     ]
   },
-  "SocialMedia": [
-    {
-      "link": "https://www.twitch.tv/blacksmith3",
-      "logo": "twitch"
-    },
-    {
-      "link": "https://www.youtube.com/@blacksmith94",
-      "logo": "youtube"
-    },
-    {
-      "link": "https://discord.gg/Qmp4aqJcQ8",
-      "logo": "discord"
-    },
-    {
-      "link": "https://ko-fi.com/blacksmith3",
-      "logo": "kofi"
-    },
-    {
-      "link": "https://blacksmith94.itch.io/heartoffantasy",
-      "logo": "itchio"
-    }
-  ],
   "TwitchPopup": {
     "online": "is LIVE"
   },
@@ -201,7 +182,7 @@
       "title": "Privacy Policy",
       "description": "Learn how Heart of Fantasy protects your personal data and complies with current privacy regulations."
     },
-    "title": "📄 Privacy Policy",
+    "title": "Privacy Policy",
     "update": "<strong>Last update:</strong> [01/28/2026]",
     "parts": [
       {
@@ -342,7 +323,7 @@
       "title": "Cookie Policy",
       "description": "Read the Heart of Fantasy Cookie Policy. Learn what cookies we use, their purpose, and how you can manage your preferences to improve your experience on our website."
     },
-    "title": "📄 Cookie Policy",
+    "title": "Cookie Policy",
     "update": "<strong>Last update:</strong> [07/21/2026]",
     "purposes": {
       "title": "Types of cookies we use and their purpose",

@@ -13,7 +13,7 @@ export default function VideosSection({
         <div className="relative my-24">
             <AnimatedTitle dict={dict.title} />
             <Suspense fallback={<SkeletonGridVideo length={3} />}>
-                <GridVideo />
+                <GridVideo watchLabel={dict.watchOnYoutube} />
             </Suspense>
         </div>
     );

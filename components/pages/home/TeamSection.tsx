@@ -5,6 +5,15 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 
+// Nombre visible de cada plataforma (las claves son las de dictionaries/*.json)
+const SOCIAL_NAMES: Record<string, string> = {
+    twitch: "Twitch",
+    youtube: "YouTube",
+    artstation: "ArtStation",
+    linkedin: "LinkedIn",
+    website: "Web",
+};
+
 export default function TeamSection({
     dict
 }: {
@@ -43,12 +52,12 @@ export default function TeamSection({
                             <div className="pt-6 text-center">
                                 <p className="text-lg leading-normal font-bold mb-1">{member.name}</p>
                                 <p className="text-gray-200 leading-relaxed font-light">{member.role}</p>
-                                <div className="mt-2 mb-5 space-x-2 flex justify-center items-center gap-4" aria-label="Social media links">
+                                <div className="mt-2 mb-5 space-x-2 flex justify-center items-center gap-4" role="group" aria-label={`${dict.socialLinks}: ${member.name}`}>
                                     {
                                         member.socials &&
                                         member.socials.map((social, idx) => (
-                                            <a key={idx} target="_blank" rel="noopener noreferrer" aria-label={`${social.icon} link`} href={social.link}>
-                                                <Image src={`/rrss_svg/${social.icon}.svg`} alt={`${social.icon} icon`} width={24} height={24} unoptimized={true} className="w-6 h-6 scale-100 transition-all hover:scale-150" />
+                                            <a key={idx} target="_blank" rel="noopener noreferrer" aria-label={`${SOCIAL_NAMES[social.icon] ?? social.icon} – ${member.name}`} href={social.link}>
+                                                <Image src={`/rrss_svg/${social.icon}.svg`} alt="" width={24} height={24} unoptimized={true} className="w-6 h-6 scale-100 transition-all hover:scale-150" />
                                             </a>
                                         ))
                                     }

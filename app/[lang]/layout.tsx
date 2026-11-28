@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import "./globals.css";
 import FooterSection from "@/components/layout/FooterSection";
-import { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import BodyIdSetter from "@/components/common/BodyIdSetter";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist } from "next/font/google";
@@ -12,17 +12,35 @@ import StreamerStatus from "@/components/common/StreamerStatus";
 import CookieBanner from "@/components/common/CookieBanner";
 import FirefliesEffect from "@/components/common/FirefliesEffect";
 import { CookieProvider } from "@/context/CookieContext";
+import JsonLd from "@/components/seo/JsonLd";
+import { websiteJsonLd } from "@/lib/utils/seo";
+import { GOOGLE_SITE_VERIFICATION, OG_IMAGE, SITE_NAME, SITE_URL, THEME_COLOR } from "@/seo-config";
 
+// Valores por defecto de todo el sitio; cada página completa los suyos con buildMetadata()
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.heartoffantasy.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    template: "%s | Heart of Fantasy",
-    default: "Heart of Fantasy", // Título si no hay otro
+    template: `%s | ${SITE_NAME}`,
+    default: SITE_NAME,
   },
   openGraph: {
-    siteName: "Heart of Fantasy",
+    siteName: SITE_NAME,
     type: "website",
+    images: [OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    images: [OG_IMAGE.url],
+  },
+  manifest: "/manifest.webmanifest",
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
 };
 
 const geistSans = Geist({
@@ -50,6 +68,7 @@ export default async function RootLayout({
         suppressHydrationWarning
         className={`${geistSans.className} antialiased overflow-x-hidden`}
       >
+        <JsonLd data={websiteJsonLd()} />
         <CookieProvider locale={lang}>
           <FirefliesEffect
             count={100} // Cuantas luciernagas apareceran

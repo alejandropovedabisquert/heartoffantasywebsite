@@ -89,8 +89,9 @@ export function getInternalPath(
   return null;
 }
 
-// Descompone un pathname público en locale + ruta sin locale (sin barra final) y,
-// si existe, la ruta interna equivalente. Lo comparten proxy, enlaces y componentes.
+// Descompone un pathname público en locale + ruta sin locale (sin barra final ni
+// barras duplicadas) y, si existe, la ruta interna equivalente. El prefijo de idioma
+// se acepta en cualquier capitalización (/ES → es). Lo comparten proxy, enlaces y componentes.
 export function parsePathname(pathname: string) {
   let decoded = pathname;
   try {
@@ -99,13 +100,13 @@ export function parsePathname(pathname: string) {
     // URI mal formada: trabajamos con el valor original
   }
 
-  const segments = decoded.split("/");
-  const hasLocalePrefix = hasLocale(segments[1] ?? "");
-  const locale: Locale = hasLocalePrefix ? (segments[1] as Locale) : defaultLocale;
+  const segments = decoded.replace(/\/{2,}/g, "/").split("/");
+  const maybeLocale = (segments[1] ?? "").toLowerCase();
+  const hasLocalePrefix = hasLocale(maybeLocale);
+  const locale: Locale = hasLocalePrefix ? maybeLocale : defaultLocale;
 
-  let path = hasLocalePrefix ? `/${segments.slice(2).join("/")}` : decoded;
+  let path = `/${segments.slice(hasLocalePrefix ? 2 : 1).join("/")}`;
   if (path !== "/" && path.endsWith("/")) path = path.slice(0, -1);
-  if (!path) path = "/";
 
   const internalPath = getInternalPath(path, locale);
 

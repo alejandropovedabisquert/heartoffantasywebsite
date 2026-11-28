@@ -151,7 +151,7 @@ export default function RegisterForm({
               />
               <span className="text-base">
                 {dict.inputs.conditions.label}{" "}
-                <LocalizedLink className="underline" target="_blank" href="/privacy-policy" locale={locale}>
+                <LocalizedLink className="underline" target="_blank" rel="noopener noreferrer" href="/privacy-policy" locale={locale}>
                   {dict.inputs.conditions.cta}
                 </LocalizedLink>
                 {dict.inputs.conditions.label_ja ? ` ${dict.inputs.conditions.label_ja}` : "."}

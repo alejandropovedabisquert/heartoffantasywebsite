@@ -47,8 +47,7 @@ export default function HistorySection({
                         className="image-rendering-pixelated"
                         width={800}
                         height={800}
-                        alt="logo"
-                        priority={true}
+                        alt={dict.imageAlt}
                     />
                 </motion.div>
             </motion.div>
