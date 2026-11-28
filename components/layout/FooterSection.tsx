@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import LocalizedLink from "../ui/LocalizedLink";
 import { Locale } from "@/lib/routes";
 
@@ -36,7 +36,7 @@ export default function FooterSection({
   dict,
   locale
 }: {
-  dict: Awaited<ReturnType<typeof getDictionary>>["FooterSection"],
+  dict: Dictionary["FooterSection"],
   locale: Locale
 }) {
     const date = new Date();

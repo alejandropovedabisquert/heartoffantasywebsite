@@ -3,10 +3,13 @@
 import React, { useRef, useState } from "react";
 import { Titulo } from "@/components/ui/Titulo";
 import clsx from "clsx";
-import { validateCaptcha } from "@/lib/validations/captcha";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
+import type { ErrorCode } from "@/types/actions";
+import { useFormAction } from "@/lib/hooks/useFormAction";
+import { resetPasswordAction } from "@/lib/actions/userActions";
+import { fieldErrorText, hasErrors, type FieldErrors } from "@/lib/validations/types";
 import { Locale } from "@/lib/routes";
 
 import {
@@ -14,24 +17,17 @@ import {
     TurnstileHandle,
 } from "@/components/ui/TurnstileWidget";
 import { AnimatedInput } from "@/components/ui/animated/AnimatedInput";
-import { validateResetPasswordForm } from "@/lib/validations/resetPassword";
-import { useResetPassword } from "@/lib/hooks/useResetPassword";
+import { validateResetPassword } from "@/lib/validations/resetPassword";
 
-const API_ERRORS = {
-    DATA_ERROR: "Error to obtain data",
-} as const;
+type FormFieldErrors = FieldErrors<"password" | "samePassword"> & { captcha?: true };
 
-export type FormErrors = {
-    message?: string;
-    success?: boolean;
-};
 
 export default function ResetPasswordForm({
     dict,
     locale,
     token,
 }: {
-    dict: Awaited<ReturnType<typeof getDictionary>>["ResetPasswordForm"];
+    dict: Dictionary["ResetPasswordForm"];
     locale: Locale;
     token: string;
 }) {
@@ -40,23 +36,29 @@ export default function ResetPasswordForm({
 
     const [password, setPassword] = useState<string>("");
     const [samePassword, setSamePassword] = useState<string>("");
-    const [errors, setErrors] = useState<{
-        [key: string]: FormErrors | undefined;
-    }>({});
+    const [errors, setErrors] = useState<FormFieldErrors>({});
 
-    const { resetPassword, isLoading, response } = useResetPassword();
+    const { run, isLoading, response } = useFormAction(resetPasswordAction);
 
-    const clearError = (field: string) =>
+    const ERROR_TEXT: Record<ErrorCode, string> = {
+        INVALID_CAPTCHA: dict.inputs.captcha.requiredError,
+        INVALID_INPUT: dict.inputs.statusMessage.error,
+        USERNAME_EXISTS: dict.inputs.statusMessage.error,
+        EMAIL_EXISTS: dict.inputs.statusMessage.error,
+        UNKNOWN: dict.inputs.statusMessage.error,
+    };
+
+    const clearError = (field: keyof FormFieldErrors) =>
         setErrors((prev) => ({ ...prev, [field]: undefined }));
 
     const validateForm = (turnstileToken: string | null) => {
-        const formErrors = validateResetPasswordForm({ password, samePassword }, dict);
-        const captchaError = validateCaptcha(turnstileToken || "", dict);
-
-        const newErrors = { ...formErrors, ...captchaError };
+        const newErrors: FormFieldErrors = {
+            ...validateResetPassword({ password, samePassword }),
+            ...(!turnstileToken?.trim() && { captcha: true as const }),
+        };
         setErrors(newErrors);
 
-        if (Object.keys(newErrors).length > 0) {
+        if (hasErrors(newErrors)) {
             captchaRef.current?.reset();
             return false;
         }
@@ -65,7 +67,7 @@ export default function ResetPasswordForm({
 
     const handleFormSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!formRef.current) return;
+        if (!formRef.current || isLoading) return;
 
         const formData = new FormData(formRef.current);
         const turnstileToken = formData.get("cf-turnstile-response") as
@@ -74,19 +76,14 @@ export default function ResetPasswordForm({
 
         if (!validateForm(turnstileToken)) return;
 
-        formData.append("captcha", turnstileToken || "");
-        formData.append("password", password);
-        formData.append("samePassword", samePassword);
-        formData.append("token", token);
+        formData.set("token", token);
 
-        await resetPassword(formData);
+        await run(formData);
 
         captchaRef.current?.reset();
     };
 
-    const renderServerResponse = (
-        response: FormErrors | undefined | null
-    ) => {
+    const renderServerResponse = () => {
         if (!response) return null;
 
         return (
@@ -103,10 +100,8 @@ export default function ResetPasswordForm({
                     <p>
                         {dict.inputs.statusMessage.success}
                     </p>
-                ) : response?.message === API_ERRORS.DATA_ERROR ? (
-                    <p>{dict.inputs.statusMessage.error}</p>
                 ) : (
-                    <p>{response?.message}</p>
+                    <p>{ERROR_TEXT[response.code ?? "UNKNOWN"]}</p>
                 )}
             </div>
         );
@@ -117,7 +112,7 @@ export default function ResetPasswordForm({
             {response?.success === true ? (
                 <div>
                     {response?.success === true &&
-                        renderServerResponse(response)}
+                        renderServerResponse()}
                 </div>
             ) : (
                 <>
@@ -147,14 +142,16 @@ export default function ResetPasswordForm({
                             <AnimatedInput
                                 id="password" type="password" direction="right"
                                 placeholder={dict.inputs.password.placeholder}
-                                value={password} error={errors.password?.message}
+                                value={password} error={fieldErrorText(errors.password, dict.inputs.password)}
+                                toggleLabels={dict.inputs.passwordToggle}
                                 onChange={(e) => { setPassword(e.target.value); clearError("password"); }}
                             />
 
                             <AnimatedInput
                                 id="samePassword" type="password" direction="right"
                                 placeholder={dict.inputs.samePassword.placeholder}
-                                value={samePassword} error={errors.samePassword?.message}
+                                value={samePassword} error={fieldErrorText(errors.samePassword, dict.inputs.samePassword)}
+                                toggleLabels={dict.inputs.passwordToggle}
                                 onChange={(e) => { setSamePassword(e.target.value); clearError("samePassword"); }}
                             />
 
@@ -162,7 +159,7 @@ export default function ResetPasswordForm({
                             <TurnstileWidget
                                 ref={captchaRef}
                                 locale={locale}
-                                error={errors.captcha?.message}
+                                error={errors.captcha ? dict.inputs.captcha.requiredError : undefined}
                             />
 
                             <motion.div
@@ -174,7 +171,7 @@ export default function ResetPasswordForm({
                                     <button
                                         type="submit"
                                         disabled={isLoading} aria-busy={isLoading}
-                                        className="cursor-pointer px-6 py-4 text-lg flex items-center justify-center gap-2 bg-corporative text-white transition-all hover:bg-white hover:text-black"
+                                        className="cursor-pointer px-6 py-4 text-lg flex items-center justify-center gap-2 bg-corporative text-white transition-all hover:bg-white hover:text-black disabled:opacity-60 disabled:cursor-not-allowed"
                                     >
                                         {isLoading ? (
                                             <>
@@ -186,7 +183,7 @@ export default function ResetPasswordForm({
                                         )}
                                     </button>
                                     <div>
-                                        {response?.success === false && renderServerResponse(response)}
+                                        {response?.success === false && renderServerResponse()}
                                     </div>
                                 </div>
                             </motion.div>

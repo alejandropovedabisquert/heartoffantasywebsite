@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Locale } from "@/lib/routes";
 import LocalizedLink from "../ui/LocalizedLink";
 
@@ -8,7 +8,7 @@ export default function BackButton({
   locale,
 }: {
   locale: Locale;
-  dict: Awaited<ReturnType<typeof getDictionary>>["BackButton"];
+  dict: Dictionary["BackButton"];
 }) {
   const text = dict.text;
   return (

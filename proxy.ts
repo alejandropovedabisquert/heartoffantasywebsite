@@ -1,12 +1,9 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { getInternalPath, getLocalizedPath, isInternalPath, locales, defaultLocale, Locale } from './lib/routes';
+import { getLocalizedPath, isInternalPath, defaultLocale, hasLocale, parsePathname } from './lib/routes';
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-
-  // === SOLUCIÓN JAPONÉS: Decodificar la URL (/%E7%99%BB... -> /登録) ===
-  const decodedPathname = decodeURI(pathname);
 
   // Ignorar archivos estáticos, imágenes y APIs (usamos el pathname original por seguridad)
   if (
@@ -17,102 +14,56 @@ export function proxy(request: NextRequest) {
     return;
   }
 
-  // === Lógica general de Internacionalización y Slugs ===
-  const pathnameSegments = decodedPathname.split('/');
-  const maybeLocale = pathnameSegments[1];
-  const hasLocale = locales.includes(maybeLocale as Locale);
+  // Locale de la URL, ruta sin locale (/登録 ya decodificado) y ruta interna si existe
+  const { decoded, locale: currentLocale, hasLocalePrefix, path, internalPath } = parsePathname(pathname);
 
-  // Identificar qué idioma está pidiendo la URL en este momento
-  const currentUrlLocale = hasLocale ? maybeLocale : defaultLocale;
+  const redirect = (target: string, status?: number) => {
+    const url = new URL(target, request.url);
+    url.search = search;
+    return NextResponse.redirect(url, status);
+  };
 
-  // === NUEVA LÓGICA DE COOKIES ===
-  const localeCookie = request.cookies.get('lang')?.value as Locale | undefined;
-
+  // === Cookie de idioma ===
   // Si tiene cookie válida y NO coincide con el idioma de la URL actual, redirigimos
-  if (localeCookie && locales.includes(localeCookie) && localeCookie !== currentUrlLocale) {
-    
-    // Extraemos la ruta pura, ignorando el idioma en el que esté actualmente
-    let pathWithoutLocale = hasLocale 
-      ? `/${pathnameSegments.slice(2).join('/')}`
-      : decodedPathname;
-
-    if (pathWithoutLocale !== '/' && pathWithoutLocale.endsWith('/')) {
-      pathWithoutLocale = pathWithoutLocale.slice(0, -1);
-    }
-    if (pathWithoutLocale === '') pathWithoutLocale = '/';
-
-    // Construimos la nueva ruta. Si la cookie es el idioma por defecto, va sin prefijo.
-    const redirectPath = localeCookie === defaultLocale
-      ? pathWithoutLocale
-      : `/${localeCookie}${pathWithoutLocale}`;
-
-    const redirectUrl = new URL(redirectPath, request.url);
-    redirectUrl.search = search;
-    return NextResponse.redirect(redirectUrl);
-  }
-  // ===============================
-
-  // REDIRECCIÓN: Si la URL incluye el idioma por defecto explícitamente (/en/...), lo quitamos.
-  if (maybeLocale === defaultLocale) {
-    const newPath = decodedPathname.replace(`/${defaultLocale}`, '') || '/';
-    const redirectUrl = new URL(newPath, request.url);
-    redirectUrl.search = search;
-    // 308 permanente: la URL /en/... nunca es la buena
-    return NextResponse.redirect(redirectUrl, 308);
+  const localeCookie = request.cookies.get('lang')?.value;
+  if (localeCookie && hasLocale(localeCookie) && localeCookie !== currentLocale) {
+    // Si conocemos la ruta interna, usamos el slug traducido del nuevo idioma
+    const redirectPath = internalPath
+      ? getLocalizedPath(internalPath, localeCookie)
+      : `${localeCookie === defaultLocale ? '' : `/${localeCookie}`}${path}`.replace(/\/+/g, '/');
+    return redirect(redirectPath);
   }
 
-  // Determinamos el locale actual para los headers (reaprovechamos la variable de arriba)
-  const currentLocale = currentUrlLocale;
+  // Si la URL incluye el idioma por defecto explícitamente (/en/...), lo quitamos.
+  // 308 permanente: la URL /en/... nunca es la buena
+  if (hasLocalePrefix && currentLocale === defaultLocale) {
+    return redirect(decoded.replace(`/${defaultLocale}`, '') || '/', 308);
+  }
+
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-locale', currentLocale);
+  const rewrite = (target: string) => {
+    const url = new URL(target, request.url);
+    url.search = search;
+    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  };
 
-  // Obtenemos la ruta sin el locale de forma segura
-  let pathWithoutLocale = hasLocale 
-    ? `/${pathnameSegments.slice(2).join('/')}`
-    : decodedPathname;
-
-  // Limpieza de slashes
-  if (pathWithoutLocale !== '/' && pathWithoutLocale.endsWith('/')) {
-    pathWithoutLocale = pathWithoutLocale.slice(0, -1);
-  }
-  if (pathWithoutLocale === '') pathWithoutLocale = '/';
-
-  // Buscar si esta ruta pública mapea a una ruta interna
-  const internalPath = getInternalPath(pathWithoutLocale, currentLocale);
-
+  // La ruta pública mapea a una ruta interna → reescribimos
   if (internalPath) {
-    const rewriteUrl = new URL(`/${currentLocale}${internalPath}`, request.url);
-    rewriteUrl.search = search;
-    return NextResponse.rewrite(rewriteUrl, {
-      request: {
-        headers: requestHeaders,
-      }
-    });
+    return rewrite(`/${currentLocale}${internalPath}`);
   }
 
   // Si piden el slug interno en un idioma donde está traducido (ej. /es/privacy-policy),
   // redirigimos al slug traducido para no servir contenido duplicado
-  if (isInternalPath(pathWithoutLocale)) {
-    const redirectUrl = new URL(getLocalizedPath(pathWithoutLocale, currentLocale as Locale), request.url);
-    redirectUrl.search = search;
-    return NextResponse.redirect(redirectUrl, 308);
+  if (isInternalPath(path)) {
+    return redirect(getLocalizedPath(path, currentLocale), 308);
   }
 
-  if (!hasLocale) {
-    const rewriteUrl = new URL(`/${defaultLocale}${decodedPathname}`, request.url);
-    rewriteUrl.search = search;
-    return NextResponse.rewrite(rewriteUrl, {
-      request: {
-        headers: requestHeaders,
-      }
-    });
+  if (!hasLocalePrefix) {
+    return rewrite(`/${defaultLocale}${decoded}`);
   }
 
-  return NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      }
-    });
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {

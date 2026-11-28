@@ -1,15 +1,17 @@
 import "server-only";
 import type YoutubeResponse from "@/types/youtube";
+import { env } from "@/lib/env";
 
 export async function getYoutubeVideos(): Promise<YoutubeResponse> {
-    const apiKey = process.env.YT_API_KEY;
-    const channelId = process.env.YT_CHANNEL_ID;
-    const apiURL = process.env.YT_API_URL;
-    const playlistId = process.env.YT_PLAYLIST_ID;
+    const params = new URLSearchParams({
+        key: env.youtubeApiKey(),
+        channelId: env.youtubeChannelId(),
+        playlistId: env.youtubePlaylistId(),
+        part: "snippet",
+        maxResults: "6",
+    });
 
-    const url = `${apiURL}?key=${apiKey}&channelId=${channelId}&playlistId=${playlistId}&part=snippet&maxResults=6`;
-
-    const response = await fetch(url, {
+    const response = await fetch(`${env.youtubeApiUrl()}?${params}`, {
         next: { revalidate: 604800 },
     });
 

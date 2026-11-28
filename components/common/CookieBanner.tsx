@@ -1,13 +1,13 @@
 "use client";
 
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Button } from "../ui/Button";
 import { useCookies } from "@/context/CookieContext";
 
 export default function CookieBanner({
   dict,
 }: {
-  dict: Awaited<ReturnType<typeof getDictionary>>["CookieConsent"];
+  dict: Dictionary["CookieConsent"];
 }) {
   // Consumimos el estado global
   const {

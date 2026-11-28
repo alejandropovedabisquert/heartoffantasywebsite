@@ -11,6 +11,8 @@ const Input: React.FC<{
   value?: string;
   required?: boolean;
   className?: string;
+  // Textos del botón de mostrar/ocultar contraseña (vienen del diccionario)
+  toggleLabels?: { show: string; hide: string };
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }> = ({
   id,
@@ -20,6 +22,7 @@ const Input: React.FC<{
   name,
   value,
   required = false,
+  toggleLabels,
   onChange,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -50,7 +53,8 @@ const Input: React.FC<{
           type="button"
           onClick={() => setShowPassword((prev) => !prev)}
           className="absolute cursor-pointer right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors"
-          aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+          aria-label={showPassword ? toggleLabels?.hide : toggleLabels?.show}
+          aria-pressed={showPassword}
         >
           {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
         </button>

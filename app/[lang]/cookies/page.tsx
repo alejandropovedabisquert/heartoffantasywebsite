@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getDictionary } from "../dictionaries";
 import { Locale } from "@/lib/routes";
-import { getAlternateLanguages } from "@/lib/utils/seo";
+import { buildMetadata } from "@/lib/utils/seo";
 import LocalizedLink from "@/components/ui/LocalizedLink";
 import Image from "next/image";
 import CookiesPolicyContent from "@/components/pages/cookies/CookiesPolicyContent";
@@ -12,24 +12,8 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  const title = dict.CookiePolicy.metadata.title;
-  const description = dict.CookiePolicy.metadata.description;
-
-  const languages = getAlternateLanguages("/cookies");
-
-  return {
-    metadataBase: new URL("https://www.heartoffantasy.com"),
-    title: title,
-    description: description,
-    alternates: {
-      canonical: languages[lang],
-      languages: languages,
-    },
-    // openGraph: {
-    //     images: t('metadata.openGraphImage'),
-    // },
-  };
+  const { metadata } = (await getDictionary(lang)).CookiePolicy;
+  return buildMetadata({ path: "/cookies", lang, ...metadata });
 }
 
 export default async function Page({

@@ -45,10 +45,16 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, TurnstileProps>(
     }));
 
     useEffect(() => {
+      const sitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+      if (!sitekey) {
+        console.error("Falta la variable de entorno NEXT_PUBLIC_TURNSTILE_SITE_KEY");
+        return;
+      }
+
       window.onloadTurnstileCallback = () => {
         if (turnstileRef.current && window.turnstile && !widgetIdRef.current) {
           widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-            sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY as string,
+            sitekey,
             theme: "dark",
             language: locale,
           });

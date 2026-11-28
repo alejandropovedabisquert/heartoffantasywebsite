@@ -1,5 +1,5 @@
 "use client"
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { useCustomParallax } from "@/lib/hooks/useCustomParallax";
 import clsx from "clsx";
 import { motion } from "framer-motion";
@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function BannerGodotSection({
     dict
 }:{
-    dict: Awaited<ReturnType<typeof getDictionary>>["VideosSection"],
+    dict: Dictionary["VideosSection"],
 }) {
     const { style } = useCustomParallax({ factor: 0.1, invert: true });
     const backgroundStyles = clsx(

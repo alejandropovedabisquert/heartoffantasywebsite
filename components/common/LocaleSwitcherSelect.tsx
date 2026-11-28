@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Globe } from "lucide-react";
-import { defaultLocale, getLocalizedPath, isInternalPath, Locale, locales, pathnames } from "@/lib/routes";
+import { defaultLocale, getLocalizedPath, Locale, locales, parsePathname } from "@/lib/routes";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { updateLocaleCookieClient } from "@/lib/utils/clientCookies";
 
@@ -58,40 +58,14 @@ export default function LocaleSwitcher({
   }, [open, recalculateHeight]);
 
   const handleLocaleChange = async (newLocale: Locale) => {
-    const decodedPathname = decodeURI(pathname);
-    const parts = decodedPathname.split("/");
-    const maybeLocale = parts[1];
-    
-    const isLocalePresent = locales.includes(maybeLocale as Locale);
-    
     updateLocaleCookieClient(newLocale);
 
-    let currentPathWithoutLocale = isLocalePresent
-      ? `/${parts.slice(2).join("/")}`
-      : decodedPathname;
-
-    if (currentPathWithoutLocale !== "/" && currentPathWithoutLocale.endsWith("/")) {
-      currentPathWithoutLocale = currentPathWithoutLocale.slice(0, -1);
-    }
-    if (currentPathWithoutLocale === "") {
-      currentPathWithoutLocale = "/";
-    }
-
-    let internalPath = currentPathWithoutLocale;
-    for (const [key, translations] of Object.entries(pathnames)) {
-      if (
-        translations[currentLocale as keyof typeof translations] ===
-        currentPathWithoutLocale
-      ) {
-        internalPath = key;
-        break;
-      }
-    }
+    const { internalPath, path } = parsePathname(pathname);
 
     // URL pública final (sin /en ni barra final) para evitar redirecciones
-    let finalUrl = isInternalPath(internalPath)
+    let finalUrl = internalPath
       ? getLocalizedPath(internalPath, newLocale)
-      : `${newLocale === defaultLocale ? "" : `/${newLocale}`}${internalPath}`.replace(/\/+/g, '/');
+      : `${newLocale === defaultLocale ? "" : `/${newLocale}`}${path}`.replace(/\/+/g, "/");
 
     const queryString = searchParams.toString();
     

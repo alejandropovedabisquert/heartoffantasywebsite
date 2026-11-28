@@ -1,9 +1,12 @@
-import { TwitchStreamResponse } from "@/types/twitch";
 import "server-only";
-async function getAccessToken(): Promise<string> { // ya no se exporta
+import type { TwitchStreamResponse } from "@/types/twitch";
+import { env } from "@/lib/env";
+
+// No se exporta: el token nunca sale del servidor
+async function getAccessToken(): Promise<string> {
     const params = new URLSearchParams({
-        client_id: process.env.TWITCH_CLIENT_ID!,
-        client_secret: process.env.TWITCH_CLIENT_SECRET!,
+        client_id: env.twitchClientId(),
+        client_secret: env.twitchClientSecret(),
         grant_type: "client_credentials",
     });
     const res = await fetch("https://id.twitch.tv/oauth2/token", {
@@ -14,12 +17,13 @@ async function getAccessToken(): Promise<string> { // ya no se exporta
     if (!res.ok) throw new Error(`Twitch token error: ${res.status}`);
     return (await res.json()).access_token;
 }
+
 export async function checkIfStreamerIsLive(streamerName: string): Promise<TwitchStreamResponse> {
     const res = await fetch(
         `https://api.twitch.tv/helix/streams?user_login=${encodeURIComponent(streamerName)}`,
         {
             headers: {
-                "Client-ID": process.env.TWITCH_CLIENT_ID!,
+                "Client-ID": env.twitchClientId(),
                 Authorization: `Bearer ${await getAccessToken()}`,
             },
             next: { revalidate: 60 },

@@ -1,46 +1,15 @@
-import { FormErrors } from "@/types/formErrors";
+import type { FieldErrors } from "./types";
 
-type ResetPasswordDict = {
-  inputs: {
-    password: { requiredError: string; validError: string; };
-    samePassword: { requiredError: string; validError: string; };
-  };
-};
+type Passwords = { password: string; samePassword: string };
 
-type Passwords = {
-    password: string,
-    samePassword: string,
-}
+export function validateResetPassword(v: Passwords): FieldErrors<keyof Passwords> {
+  const errors: FieldErrors<keyof Passwords> = {};
 
-export function validateResetPasswordForm(
-  values: Passwords,
-  dict: ResetPasswordDict
-): { [key: string]: FormErrors } {
-  const errors: { [key: string]: FormErrors } = {};
+  if (!v.password) errors.password = "REQUIRED";
+  else if (v.password.length < 6) errors.password = "INVALID";
 
-  if (!values.password) {
-    errors.password = {
-      success: false,
-      message: dict.inputs.password.requiredError,
-    };
-  } else if (values.password && values.password.length < 6) {
-    errors.password = {
-      success: false,
-      message: dict.inputs.password.validError,
-    };
-  }
-
-  if (!values.samePassword) {
-    errors.samePassword = {
-      success: false,
-      message: dict.inputs.samePassword.requiredError,
-    };
-  } else if (values.password !== values.samePassword) {
-    errors.samePassword = {
-      success: false,
-      message: dict.inputs.samePassword.validError,
-    };
-  }
+  if (!v.samePassword) errors.samePassword = "REQUIRED";
+  else if (v.password !== v.samePassword) errors.samePassword = "INVALID";
 
   return errors;
 }

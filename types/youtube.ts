@@ -2,6 +2,12 @@ type YoutubeResponse = {
     items: Video[];
 };
 
+export type Thumbnail = {
+    url: string;
+    width: number;
+    height: number;
+};
+
 export type Video = {
     id: string;
     snippet: {
@@ -9,31 +15,11 @@ export type Video = {
         description: string;
         publishedAt: string;
         playlistId: string;
-        thumbnails: {
-            default: {
-                url: string;
-                width: number;
-                height: number;
-            };
-            medium: {
-                url: string;
-                width: number;
-                height: number;
-            };
-            high: {
-                url: string;
-                width: number;
-                height: number;
-            };
-            maxres: {
-                url: string;
-                width: number;
-                height: number;
-            };
-        };
+        // YouTube no siempre genera todas las resoluciones (p. ej. maxres en vídeos antiguos)
+        thumbnails: Partial<Record<"default" | "medium" | "high" | "standard" | "maxres", Thumbnail>>;
         resourceId: {
             videoId: string;
-        }
+        };
     };
 };
 

@@ -1,5 +1,5 @@
 "use client";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Titulo } from "../../ui/Titulo";
 import { motion } from "framer-motion";
 
@@ -11,7 +11,7 @@ type featureProps = {
 export default function FeaturesSection({
     dict
 }:{
-    dict: Awaited<ReturnType<typeof getDictionary>>["FeaturesSection"],
+    dict: Dictionary["FeaturesSection"],
 }) {
     const title = dict.title;
     const subtitle = dict.subtitle;

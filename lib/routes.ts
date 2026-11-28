@@ -88,3 +88,32 @@ export function getInternalPath(
   }
   return null;
 }
+
+// Descompone un pathname público en locale + ruta sin locale (sin barra final) y,
+// si existe, la ruta interna equivalente. Lo comparten proxy, enlaces y componentes.
+export function parsePathname(pathname: string) {
+  let decoded = pathname;
+  try {
+    decoded = decodeURI(pathname); // /%E7%99%BB%E9%8C%B2 → /登録
+  } catch {
+    // URI mal formada: trabajamos con el valor original
+  }
+
+  const segments = decoded.split("/");
+  const hasLocalePrefix = hasLocale(segments[1] ?? "");
+  const locale: Locale = hasLocalePrefix ? (segments[1] as Locale) : defaultLocale;
+
+  let path = hasLocalePrefix ? `/${segments.slice(2).join("/")}` : decoded;
+  if (path !== "/" && path.endsWith("/")) path = path.slice(0, -1);
+  if (!path) path = "/";
+
+  const internalPath = getInternalPath(path, locale);
+
+  return {
+    decoded,
+    locale,
+    hasLocalePrefix,
+    path,
+    internalPath: internalPath && isInternalPath(internalPath) ? internalPath : null,
+  };
+}

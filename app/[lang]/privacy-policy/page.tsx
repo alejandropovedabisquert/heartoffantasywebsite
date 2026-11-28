@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getDictionary } from "../dictionaries";
 import { Locale } from "@/lib/routes";
-import { getAlternateLanguages } from "@/lib/utils/seo";
+import { buildMetadata } from "@/lib/utils/seo";
 import LocalizedLink from "@/components/ui/LocalizedLink";
 import Image from "next/image";
 import PrivacyPolicyContent from "@/components/pages/privacy-policy/PrivacyPolicyContent";
@@ -12,24 +12,8 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
-  const title = dict.PrivacyPolicySection.metadata.title;
-  const description = dict.PrivacyPolicySection.metadata.description;
-
-  const languages = getAlternateLanguages("/privacy-policy");
-
-  return {
-    metadataBase: new URL("https://www.heartoffantasy.com"),
-    title: title,
-    description: description,
-    alternates: {
-      canonical: languages[lang],
-      languages: languages,
-    },
-    // openGraph: {
-    //     images: t('metadata.openGraphImage'),
-    // },
-  };
+  const { metadata } = (await getDictionary(lang)).PrivacyPolicySection;
+  return buildMetadata({ path: "/privacy-policy", lang, ...metadata });
 }
 
 export default async function Page({

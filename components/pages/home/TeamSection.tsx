@@ -1,5 +1,5 @@
 "use client";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Titulo } from "@/components/ui/Titulo";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 export default function TeamSection({
     dict
 }: {
-    dict: Awaited<ReturnType<typeof getDictionary>>["TeamSection"],
+    dict: Dictionary["TeamSection"],
 }) {
     return (
         <div>

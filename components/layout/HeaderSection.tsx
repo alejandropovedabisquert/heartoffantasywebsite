@@ -5,14 +5,14 @@ import Image from "next/image";
 import { Suspense, useState } from "react";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import LocalizedLink from "../ui/LocalizedLink";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import type { Dictionary } from "@/types/dictionary";
 import { Locale } from "@/lib/routes";
 
 export default function HeaderSection({
   dict,
   locale
 }: {
-  dict: Awaited<ReturnType<typeof getDictionary>>["HeaderNav"],
+  dict: Dictionary["HeaderNav"],
   locale: Locale
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

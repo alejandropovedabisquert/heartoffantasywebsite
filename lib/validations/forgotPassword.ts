@@ -1,32 +1,10 @@
-import { FormErrors } from "@/types/formErrors";
+import type { FieldErrors } from "./types";
 
-type ForgotPasswordDict = {
-  inputs: {
-    email: { requiredError: string; validError: string; };
-  };
-};
+export function validateForgotPassword(v: { email: string }): FieldErrors<"email"> {
+  const errors: FieldErrors<"email"> = {};
 
-type Mail = {
-    email: string
-}
-
-export function validateForgotPasswordForm(
-  values: Mail,
-  dict: ForgotPasswordDict
-): { [key: string]: FormErrors } {
-  const errors: { [key: string]: FormErrors } = {};
-
-  if (!values.email?.trim()) {
-    errors.email = {
-      success: false,
-      message: dict.inputs.email.requiredError,
-    };
-  } else if (values.email && !/\S+@\S+\.\S+/.test(values.email)) {
-    errors.email = {
-      success: false,
-      message: dict.inputs.email.validError,
-    };
-  }
+  if (!v.email.trim()) errors.email = "REQUIRED";
+  else if (!/\S+@\S+\.\S+/.test(v.email)) errors.email = "INVALID";
 
   return errors;
 }
